@@ -1,0 +1,25 @@
+#!/bin/sh
+# No container on a Docker bridge may open a connection to this host.
+#
+# Docker's internal networks keep the host on the bridge, so without this a
+# seat's shell reaches the host's own services, sshd among them, at its
+# network's gateway address.
+# Nothing a seat, a desk, the proxy, a submitter or an egress proxy does
+# needs a new connection into the host: they talk container to container,
+# reach the internet through the FORWARD chain, and the host's own
+# connections to them (the proxy's published port, docker exec) come back as
+# ESTABLISHED. So every NEW connection arriving on a Docker bridge is dropped.
+#
+# Installed by ../README section 3 at /usr/local/sbin/, run by
+# exam-seats-host-guard.service at boot; `remove` takes the rules out.
+set -e
+for ipt in iptables ip6tables; do
+    for ifc in 'br-+' docker0; do
+        rule="INPUT -i $ifc -m conntrack --ctstate NEW -m comment --comment exam-seats-host-guard -j DROP"
+        case "$1" in
+            add)    $ipt -C $rule 2>/dev/null || $ipt -I $rule ;;
+            remove) while $ipt -C $rule 2>/dev/null; do $ipt -D $rule; done ;;
+            *)      echo "usage: $0 add|remove" >&2; exit 2 ;;
+        esac
+    done
+done

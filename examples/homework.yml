@@ -1,0 +1,15 @@
+# A homework seat: no quiz, no LockDown, no opening or closing time, no bell.
+# A student opens it from any browser for the length of a homework, in the lab
+# by day and at home by night, and hands in by downloading their files (GUIDE
+# part J). The keys are those of seats.yml beside this file.
+course: cs-101
+exam: gpu
+title: GPU seat
+hostname: exam-101.example.org
+seats: 12                         # the students, plus one for the instructor
+instructor: [PROF]
+image: gpu                        # the terminal seat with the CUDA toolkit and the host's GPU
+resources: { memory: 2000m, cpus: 2 }
+starter: starter/
+bind: false                       # a seat opens from any address; every address is logged
+campus: false                     # opened from home too, so the links go through Cloudflare

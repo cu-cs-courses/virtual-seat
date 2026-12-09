@@ -1,0 +1,17 @@
+{
+    "security.workspace.trust.enabled": false,
+    "files.autoSave": "afterDelay",
+    "workbench.startupEditor": "readme",
+    "workbench.tips.enabled": false,
+    "workbench.welcomePage.walkthroughs.openOnInstall": false,
+    "update.showReleaseNotes": false,
+    "extensions.ignoreRecommendations": true,
+    "telemetry.telemetryLevel": "off",
+    "chat.disableAIFeatures": true,
+    "chat.commandCenter.enabled": false,
+    "workbench.secondarySideBar.defaultVisibility": "hidden",
+    "workbench.colorTheme": "Default Dark Modern",
+    "clangd.path": "/usr/bin/clangd",
+    "clangd.checkUpdates": false,
+    "terminal.integrated.gpuAcceleration": "off"
+}

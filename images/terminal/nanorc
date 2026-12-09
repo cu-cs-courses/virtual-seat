@@ -1,0 +1,16 @@
+set autoindent
+set tabstospaces
+set tabsize 4
+set nowrap
+set softwrap
+set linenumbers
+set atblanks
+set multibuffer
+set zap
+set indicator
+set saveonexit
+set stateflags
+set historylog
+set positionlog
+
+include /usr/share/nano/extra/*

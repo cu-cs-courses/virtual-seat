@@ -1,0 +1,22 @@
+<!-- Maven inside a seat, which is what the Java extension runs to import a
+     project with a pom.xml: everything through the exam's egress proxy. With
+     no `egress:` in seats.yml there is no such host, and an import fails at
+     once, as it did before there was a proxy. -->
+<settings>
+  <proxies>
+    <proxy>
+      <id>egress-https</id>
+      <active>true</active>
+      <protocol>https</protocol>
+      <host>egress</host>
+      <port>3128</port>
+    </proxy>
+    <proxy>
+      <id>egress-http</id>
+      <active>true</active>
+      <protocol>http</protocol>
+      <host>egress</host>
+      <port>3128</port>
+    </proxy>
+  </proxies>
+</settings>

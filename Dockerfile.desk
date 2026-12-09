@@ -1,0 +1,7 @@
+FROM python:3-alpine
+# git reads the seats' repositories for the seats' code (desk.py), and only reads.
+RUN apk add --no-cache tzdata git
+ENV TZ=America/New_York
+COPY desk.py /desk/desk.py
+ENV DESK_DATA=/desk/data
+CMD ["python3", "/desk/desk.py"]

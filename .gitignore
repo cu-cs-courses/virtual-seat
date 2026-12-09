@@ -1,0 +1,9 @@
+# Student data and secrets: never committed (README section 4).
+state
+work/
+snapshots/
+passwords.txt
+Caddyfile
+desk/
+hosts.yml
+__pycache__/

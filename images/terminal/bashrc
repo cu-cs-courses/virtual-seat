@@ -1,0 +1,11 @@
+# The seat's shell: a short prompt, colour where it helps, and the tools the
+# course uses on the path they always had.
+PS1='\[\e[1m\]\w\[\e[0m\]$ '
+alias ls='ls --color=auto'
+alias grep='grep --color=auto'
+export EDITOR=nano
+# The exam text is README.md in the project; a terminal shows nothing by
+# itself, so each shell that starts beside one says where it is (2026-12-05).
+if [ -f README.md ]; then
+    printf '\e[1mThe exam text: less README.md\e[0m   (q leaves it)\n'
+fi

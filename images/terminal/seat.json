@@ -1,0 +1,6 @@
+{
+  "kind": "terminal",
+  "port": 7681,
+  "project": "/home/student/project",
+  "about": "a shell in the browser (ttyd) on a tmux session; the desk sets a cookie, and the proxy turns it into the seat's basic auth"
+}

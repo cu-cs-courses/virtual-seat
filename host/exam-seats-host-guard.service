@@ -1,0 +1,14 @@
+[Unit]
+Description=Drop new connections from Docker's container networks to this host (exam-ide)
+Wants=network-pre.target
+After=network-pre.target
+Before=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/exam-seats-host-guard add
+ExecStop=/usr/local/sbin/exam-seats-host-guard remove
+
+[Install]
+WantedBy=multi-user.target

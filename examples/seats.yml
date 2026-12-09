@@ -1,0 +1,91 @@
+# One exam's seats: everything exam.py needs to know about this exam. It sits
+# in the course's repository beside the exam's key, with the starter and the
+# seat README beside it. Paths are relative to this file. Every key exam.py
+# reads is here; the ones marked optional may be left out.
+#
+#     ./exam.py examples/seats.yml header
+
+# The exam: these two name the state directory and every container,
+# cs-101-m1-s1 and on. Lowercase letters, digits and dashes.
+course: cs-101
+exam: m1
+title: CS 101, Midterm 1          # the quiz header's heading and the seat's browser tab
+
+# The course's hostname, under the zone in the hosts file. LockDown Browser
+# allows exact hostnames only, so every seat of every exam in a course is a
+# path under this one name.
+hostname: exam-101.example.org
+
+seats: 31                         # the students, plus one for the instructor
+instructor: [PROF]                # the instructor's words, labels: they open nothing without the token and the instructor's secret
+instructor_ids: [P00000000]       # optional: the instructor's own Brightspace ID, which sits in the same seat and binds like a student's
+brightspace: "101"                # optional: the course's label for brightspace.py; the number in `course:` otherwise
+
+# The window, New York time, YYYY-MM-DD HH:MM.
+opens: 2027-03-01 09:55           # optional: before this the desk opens nothing for a student
+closes: 2027-03-01 11:00          # optional: Submit ends; the bell and the closing count from here
+bell_grace: 10                    # optional: minutes from closes to the automatic bell; 10 unless set, off for none
+down_after: 180                   # optional: minutes from closes to the closing, which takes the exam down; off for none
+
+token: auto                       # optional: auto, the token `exam.py token` makes; or a literal token
+
+# The handout. Either a directory, or a git URL cloned where exam.py runs:
+#   starter: starter/
+# or, with a hand-in to GitHub, the template repository in `git:` below,
+# which is then the starter too.
+git:
+  handout: your-org/cs-101-m1     # a template repository: the seats' starter, and each student's repository's start
+  repos: create                   # create: `repos --go` makes <handout>-<handle or school username>;
+                                  # classroom50: the ones Classroom 50 made when students accepted
+  invite: after-closes            # optional: at-creation (the default) or after-closes, which needs closes:
+  instructor: your-github-handle  # optional: the instructor's seat pushes to <handout>-<this handle>
+  # roster: roster.csv            # optional: first_name, last_name, username (the GitHub handle), role;
+                                  # Classroom 50's own roster otherwise
+
+readme: seat/README.md            # optional: the seat edition of the exam text, copied over each seat's README.md
+
+# The seat.
+image: java                       # a directory under images/: java, c, terminal, gpu
+resources:                        # optional: per seat; 4000m and 4 CPUs for java, 2000m and 2 otherwise
+  memory: 4000m
+  cpus: 4
+bind: true                        # optional: true for an exam; false for homework, where a seat opens from any address
+probe: false                      # optional: the typing probe in each Java seat's page (README section 6)
+download: false                   # optional: "download my files" in the header in place of Submit (README section 2)
+
+# The check `exam.py check` runs, as the instructor, through the public hostname.
+check: MidtermTest.java           # the file it opens and runs; a terminal seat needs none
+check_runs: tests                 # optional: that file is a JUnit class, so its tests run, there being no main
+# check_command: make test        # optional, for a terminal seat: what it types; make test unless set
+
+# The hosts a seat may reach, through the exam's egress proxy. Optional: left
+# out, a seat reaches nothing at all.
+egress:
+  - repo.maven.apache.org
+  - repo1.maven.org
+
+# Optional: each student's own repositories, read-only in their seat as
+# my-work/, cloned by `exam.py own --go` (README section 2).
+own:
+  org: your-org
+  prefix: cs-101-                 # every repository whose name starts so, and ends with the student's handle
+  folder: my-work                 # optional: what the seat shows; my-work unless set
+  also:                           # optional: a second GitHub account's handle, by the first's
+    student-handle: [student-second-handle]
+
+# The campus route, on a host whose hosts-file entry has `campus:`.
+campus: true                      # optional: true (the default), false for none, or another campus hostname
+off_campus: true                  # optional: the header also carries links through Cloudflare, for students off campus
+
+# LockDown Browser's allowed domains: the exam's hostname first, then
+# Brightspace and every site the exam allows. `header` adds the campus
+# hostname after the first and prints the list as one comma-separated line.
+lockdown:
+  - exam-101.example.org
+  - brightspace.example.edu
+  - docs.oracle.com
+
+# The open book: the quiz's footer links each, since LockDown has no address bar.
+references:
+  - title: Java SE 25 API documentation
+    url: https://docs.oracle.com/en/java/javase/25/docs/api/

@@ -1,0 +1,29 @@
+# The machines that run exam seats, and what belongs to a machine rather than
+# to an exam. Copy this file to hosts.yml beside exam.py, or point
+# $EXAM_HOSTS at it, and change every value. exam.py uses `default` unless
+# it is given --host.
+default: examhost
+
+# Every exam hostname is under this Cloudflare zone; DNS records are made
+# through the API with this token, never in the dashboard. The token needs to
+# edit DNS records in the zone, and nothing else.
+zone: example.org
+dns_token: ~/.config/cloudflare/dns-token
+
+hosts:
+  examhost:
+    ssh: examhost           # an ssh destination; everything runs through bash -s
+    root: exam              # under the home directory: one state directory per exam, and proxy/
+    port: 8090              # seats-proxy, on 127.0.0.1; every hostname's tunnel rule points here
+    tunnel: your-tunnel-id  # the host's Cloudflare tunnel; its hostname is <id>.cfargotunnel.com
+    ingress: /etc/cloudflared/config.yml   # the tunnel's rules, read with sudo -n (optional)
+    campus:                 # optional: the host shares a network with the exam room (README section 2)
+      address: 203.0.113.10      # an exam's campus hostname is an A record to this, not through Cloudflare
+      allow: 203.0.113.0/24      # the addresses the campus route lets in; everyone else takes the tunnel
+  laptop:
+    ssh: ""                 # empty: this machine itself, a fallback
+    root: exam
+    port: 8090
+    tunnel: another-tunnel-id
+    # No ingress: this tunnel's rules are kept elsewhere; `dns` then says it
+    # cannot read them, and `status` leaves that line out.

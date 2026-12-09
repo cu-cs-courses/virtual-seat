@@ -1,0 +1,15 @@
+# The submitter (submit.py): git and ssh, and GitHub's SSH host keys, nothing
+# else. The keys come from GitHub's own API over TLS at build time, so the
+# first push trusts no host it was not told to.
+FROM python:3-alpine
+RUN apk add --no-cache git openssh-client tzdata
+ENV TZ=America/New_York
+RUN mkdir -p /etc/ssh && python3 -c "import json, urllib.request; m = json.load(urllib.request.urlopen('https://api.github.com/meta', timeout=30)); open('/etc/ssh/github_known_hosts', 'w').write(''.join('github.com ' + k + chr(10) for k in m['ssh_keys']))" \
+    && wc -l /etc/ssh/github_known_hosts
+# The user the container runs as, by the host's uid and gid (exam.py build
+# passes them): ssh refuses to run as a uid with no entry in /etc/passwd.
+ARG UID=1000
+ARG GID=1000
+RUN addgroup -g "$GID" seats && adduser -D -u "$UID" -G seats -h /tmp seats
+COPY submit.py /submit/submit.py
+CMD ["python3", "-u", "/submit/submit.py"]

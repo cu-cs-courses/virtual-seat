@@ -1,0 +1,7 @@
+{
+  "kind": "terminal",
+  "port": 7681,
+  "project": "/home/student/project",
+  "gpu": true,
+  "about": "the terminal seat with Debian's CUDA toolkit; up gives each seat the host's GPU through CDI (--device nvidia.com/gpu=all)"
+}
