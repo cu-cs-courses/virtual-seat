@@ -152,6 +152,7 @@ code{{background:#eee;padding:0 .2em}}</style>
 WIDE = """<!doctype html><meta charset="utf-8"><title>The seats' code</title>
 <style>body{{font-family:sans-serif;max-width:120em;margin:1em auto;padding:0 1em;line-height:1.4}}
 code{{background:#eee;padding:0 .2em}}h2{{font-size:1.2em}}h3{{font-size:1em;margin:1.5em 0 .3em}}
+h2{{position:sticky;top:0;z-index:1;background:#fff;margin:0;padding:.5em 0;border-bottom:1px solid #ddd}}
 h3 small{{font-weight:normal;color:#666}}summary{{cursor:pointer;margin:.4em 0;color:#444}}
 .code{{font-family:monospace;font-size:.9em;overflow-x:auto;border:1px solid #ddd;padding:.3em 0;tab-size:4}}
 .code div{{white-space:pre;min-width:max-content;padding-right:1em}}
